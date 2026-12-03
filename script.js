@@ -476,7 +476,7 @@
 
             });
 
-            errors[0][0] ? .focus ? .();
+            errors[0][0]?.focus?.();
 
             return;
         }
@@ -521,8 +521,7 @@
 
                 const body = await response.json().catch(() => null);
 
-                const message =
-                    body ? .detail || `Server error: ${response.status}`;
+                const message = body?.detail || `Server error: ${response.status}`;
 
                 renderError(
                     "Prediction failed",
