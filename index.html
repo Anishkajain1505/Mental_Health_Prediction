@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MindMetric | Student Wellness Analytics</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+        :root {
+            --green: #174c3c;
+            --green-dark: #10382d;
+            --green-light: #e5f1e9;
+            --mint: #b8d9c5;
+            --cream: #f5f7f2;
+            --white: #ffffff;
+            --text: #20352d;
+            --muted: #75847b;
+            --border: #e2e9e3;
+            --red: #b64235;
+            --shadow: 0 14px 45px rgba(23, 76, 60, 0.07);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            min-height: 100vh;
+        }
+        
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+        
+        button {
+            cursor: pointer;
+        }
+        
+        .app {
+            max-width: 1440px;
+            margin: auto;
+            padding: 25px 4%;
+        }
+        /* NAVIGATION */
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0 28px;
+            gap: 15px;
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--green);
+            color: white;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            font-size: 23px;
+            font-weight: 800;
+        }
+        
+        .brand-name {
+            font-family: "Manrope", sans-serif;
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -0.7px;
+        }
+        
+        .brand-subtitle {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 2px;
+        }
+        
+        .nav-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            border: 1px solid var(--border);
+            padding: 9px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #d99b36;
+            border-radius: 50%;
+        }
+        /* HERO */
+        
+        .hero {
+            background: linear-gradient(120deg, #143e32, #24634d);
+            border-radius: 22px;
+            padding: 34px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+        
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            border-radius: 50%;
+            right: -80px;
+            top: -150px;
+            box-shadow: 0 0 0 35px rgba(255, 255, 255, 0.035), 0 0 0 75px rgba(255, 255, 255, 0.025);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 650px;
+        }
+        
+        .eyebrow {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #b9d9c5;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        
+        .hero h1 {
+            font-family: "Manrope", sans-serif;
+            font-size: clamp(27px, 4vw, 40px);
+            line-height: 1.2;
+            margin-bottom: 12px;
+            letter-spacing: -1.3px;
+        }
+        
+        .hero p {
+            color: #d6e6dc;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+        /* MAIN GRID */
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.75fr);
+            gap: 23px;
+            align-items: start;
+        }
+        
+        .panel {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 19px;
+            box-shadow: var(--shadow);
+            padding: 26px;
+        }
+        
+        .panel-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 23px;
+        }
+        
+        .panel-heading h2 {
+            font-family: "Manrope", sans-serif;
+            font-size: 19px;
+            letter-spacing: -0.5px;
+        }
+        
+        .panel-heading p {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+        
+        .step-tag {
+            background: var(--green-light);
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 7px 10px;
+            border-radius: 7px;
+            white-space: nowrap;
+        }
+        /* PROGRESS */
+        
+        .progress-area {
+            margin-bottom: 25px;
+        }
+        
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            margin-bottom: 9px;
+            color: var(--muted);
+        }
+        
+        .progress-info strong {
+            color: var(--green);
+        }
+        
+        .progress-track {
+            height: 7px;
+            background: #edf1ed;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #174c3c, #70aa83);
+            border-radius: 20px;
+            transition: width 0.3s ease;
+        }
+        /* FORM */
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 26px 0 17px;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--green);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .section-title::after {
+            content: "";
+            height: 1px;
+            background: var(--border);
+            flex: 1;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 17px;
+        }
+        
+        .field {
+            min-width: 0;
+        }
+        
+        .field.full {
+            grid-column: 1 / -1;
+        }
+        
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #354a40;
+        }
+        
+        .optional {
+            color: var(--muted);
+            font-weight: 400;
+        }
+        
+        .input-wrap {
+            position: relative;
+        }
+        
+        input,
+        select {
+            width: 100%;
+            min-height: 46px;
+            padding: 11px 13px;
+            background: #fbfcfa;
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            outline: none;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+        
+        input::placeholder {
+            color: #a2ada5;
+        }
+        
+        input:focus,
+        select:focus {
+            border-color: #579477;
+            box-shadow: 0 0 0 3px rgba(87, 148, 119, 0.12);
+            background: white;
+        }
+        
+        input.invalid,
+        select.invalid {
+            border-color: var(--red);
+            background: #fffafa;
+        }
+        
+        .field-error {
+            display: none;
+            color: var(--red);
+            font-size: 11px;
+            margin-top: 6px;
+        }
+        
+        .field-error.visible {
+            display: block;
+        }
+        /* STRESS SELECTOR */
+        
+        .stress-description {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+            margin: -5px 0 14px;
+        }
+        
+        .stress-options {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 9px;
+        }
+        
+        .stress-btn {
+            min-height: 47px;
+            border: 1px solid var(--border);
+            background: #fbfcfa;
+            border-radius: 9px;
+            color: #4b6054;
+            font-size: 12px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+        
+        .stress-btn:hover {
+            border-color: #6c9f80;
+            transform: translateY(-1px);
+        }
+        
+        .stress-btn.active {
+            background: var(--green);
+            color: white;
+            border-color: var(--green);
+            box-shadow: 0 4px 12px rgba(23, 76, 60, 0.18);
+        }
+        
+        .stress-btn:focus-visible,
+        .primary-btn:focus-visible,
+        .secondary-btn:focus-visible {
+            outline: 3px solid #8cbda0;
+            outline-offset: 3px;
+        }
+        
+        .stress-error {
+            color: var(--red);
+            display: none;
+            font-size: 11px;
+            margin-top: 8px;
+        }
+        
+        .stress-error.visible {
+            display: block;
+        }
+        /* BUTTONS */
+        
+        .form-actions {
+            display: flex;
+            gap: 11px;
+            margin-top: 28px;
+        }
+        
+        .primary-btn {
+            background: var(--green);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 14px 20px;
+            font-size: 13px;
+            font-weight: 800;
+            flex: 1;
+            transition: 0.2s;
+        }
+        
+        .primary-btn:hover {
+            background: var(--green-dark);
+            transform: translateY(-1px);
+        }
+        
+        .primary-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .secondary-btn {
+            background: #edf2ee;
+            color: var(--green);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 18px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        
+        .secondary-btn:hover {
+            background: #e3ece5;
+        }
+        /* RESULT PANEL */
+        
+        .result-panel {
+            position: sticky;
+            top: 20px;
+        }
+        
+        .result-card {
+            background: linear-gradient(145deg, #f1f7f1, #f9fbf8);
+            border: 1px solid #e2ece3;
+            border-radius: 15px;
+            padding: 24px 18px;
+            text-align: center;
+            margin-bottom: 18px;
+        }
+        
+        .result-icon {
+            width: 52px;
+            height: 52px;
+            background: #dfede2;
+            border-radius: 15px;
+            display: grid;
+            place-items: center;
+            margin: auto auto 14px;
+            color: var(--green);
+            font-size: 25px;
+        }
+        
+        .result-card h3 {
+            font-family: "Manrope", sans-serif;
+            font-size: 16px;
+            margin-bottom: 7px;
+        }
+        
+        .result-card>p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+        
+        .result-placeholder {
+            padding: 10px 0;
+        }
+        
+        .score-value {
+            font-family: "Manrope", sans-serif;
+            font-size: 52px;
+            line-height: 1.2;
+            font-weight: 800;
+            color: var(--green);
+            margin: 15px 0 5px;
+            overflow-wrap: anywhere;
+        }
+        
+        .score-caption {
+            font-size: 11px;
+            color: var(--muted);
+        }
+        
+        .result-success {
+            color: #27734a;
+            background: #e5f3e9;
+            padding: 7px 12px;
+            display: inline-block;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-top: 13px;
+        }
+        
+        .result-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        
+        .meta-card {
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 13px;
+            background: white;
+        }
+        
+        .meta-card span {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            margin-bottom: 5px;
+        }
+        
+        .meta-card strong {
+            font-size: 12px;
+            color: var(--green);
+        }
+        /* STATUS */
+        
+        .status-message {
+            display: none;
+            margin-top: 16px;
+            border-radius: 10px;
+            padding: 13px;
+            font-size: 12px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+        
+        .status-message.visible {
+            display: block;
+        }
+        
+        .status-message.loading {
+            color: #315d49;
+            background: #edf5ef;
+        }
+        
+        .status-message.success {
+            color: #21623c;
+            background: #e6f4e9;
+        }
+        
+        .status-message.error {
+            color: #a33326;
+            background: #fff0ed;
+        }
+        
+        .spinner {
+            display: inline-block;
+            width: 13px;
+            height: 13px;
+            border: 2px solid #b9d7c2;
+            border-top-color: var(--green);
+            border-radius: 50%;
+            vertical-align: -2px;
+            margin-right: 7px;
+            animation: spin 0.8s linear infinite;
+        }
+        
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        /* INFO AND DISCLAIMER */
+        
+        .info-box {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 17px;
+        }
+        
+        .info-box h4 {
+            font-size: 12px;
+            color: var(--green);
+            margin-bottom: 7px;
+        }
+        
+        .info-box p {
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+        
+        .disclaimer {
+            font-size: 10px;
+            color: var(--muted);
+            line-height: 1.7;
+            margin-top: 17px;
+        }
+        
+        .footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 11px;
+            padding: 25px 0 8px;
+        }
+        /* RESPONSIVE */
+        
+        @media (max-width: 900px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            .result-panel {
+                position: static;
+            }
+        }
+        
+        @media (max-width: 580px) {
+            .app {
+                padding: 16px 12px;
+            }
+            .hero {
+                padding: 25px 21px;
+            }
+            .panel {
+                padding: 19px;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .field.full {
+                grid-column: auto;
+            }
+            .stress-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .form-actions {
+                flex-direction: column;
+            }
+            .secondary-btn {
+                width: 100%;
+            }
+            .nav-status {
+                font-size: 10px;
+                padding: 8px 10px;
+            }
+        }
+        
+        [hidden] {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- NAVIGATION -->
+        <nav class="navbar">
+
+            <div class="brand">
+                <div class="brand-icon">M</div>
+                <div>
+                    <div class="brand-name">MindMetric</div>
+                    <div class="brand-subtitle">Student Wellness Analytics</div>
+                </div>
+            </div>
+
+            <div class="nav-status">
+                <span class="status-dot" id="api-dot"></span>
+                <span id="api-status">Checking API...</span>
+            </div>
+
+        </nav>
+
+
+        <!-- HERO -->
+        <section class="hero">
+
+            <div class="hero-content">
+                <div class="eyebrow">Machine Learning Application</div>
+
+                <h1>Understand your digital lifestyle.</h1>
+
+                <p>
+                    Explore how academic habits, social media usage, sleep, physical activity and perceived stress relate to your model-generated mental health score.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- DASHBOARD -->
+        <main class="dashboard">
+
+            <!-- INPUT FORM -->
+            <section class="panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Student Assessment</h2>
+                        <p>Enter your information to generate a prediction.</p>
+                    </div>
+
+                    <span class="step-tag">01 / INPUT</span>
+                </div>
+
+
+                <!-- PROGRESS -->
+                <div class="progress-area">
+
+                    <div class="progress-info">
+                        <span>Form completion</span>
+                        <strong id="progress-text">0%</strong>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+
+                </div>
+
+
+                <form id="predict-form" novalidate>
+
+                    <!-- PERSONAL DETAILS -->
+                    <div class="section-title">Personal information</div>
+
+                    <div class="form-grid">
+
+                        <div class="field">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" min="10" max="100" step="1" placeholder="Enter your age" required>
+                            <div class="field-error" id="age-error"></div>
+                        </div>
+
+                        <div class="field">
+                            <label for="gender">Gender</label>
+                            <select id="gender" required>
+                            <option value="">Select gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                            <div class="field-error" id="gender-error"></div>
+                        </div>
+
+                        <div class="field">
+                            <label for="country">Country</label>
+                            <input type="text" id="country" placeholder="e.g. India" required>
+                            <div class="field-error" id="country-error"></div>
+                        </div>
+
+                        <div class="field">
+                            <label for="academic_level">Academic level</label>
+                            <select id="academic_level" required>
+                            <option value="">Select academic level</option>
+                            <option value="High School">High School</option>
+                            <option value="Undergraduate">Undergraduate</option>
+                            <option value="Graduate">Graduate</option>
+                            <option value="Postgraduate">Postgraduate</option>
+                        </select>
+                            <div class="field-error" id="academic_level-error"></div>
+                        </div>
+
+                    </div>
+
+
+                    <!-- DIGITAL HABITS -->
+                    <div class="section-title">Digital behaviour</div>
+
+                    <div class="form-grid">
+
+                        <div class="field">
+                            <label for="most_used_platform">Most used platform</label>
+                            <select id="most_used_platform" required>
+                            <option value="">Select platform</option>
+                            <option value="Instagram">Instagram</option>
+                            <option value="TikTok">TikTok</option>
+                            <option value="Facebook">Facebook</option>
+                            <option value="LinkedIn">LinkedIn</option>
+                            <option value="YouTube">YouTube</option>
+                            <option value="Twitter">Twitter</option>
+                            <option value="Snapchat">Snapchat</option>
+                            <option value="WhatsApp">WhatsApp</option>
+                            <option value="LINE">LINE</option>
+                            <option value="VKontakte">VKontakte</option>
+                            <option value="KakaoTalk">KakaoTalk</option>
+                            <option value="WeChat">WeChat</option>
+                        </select>
+                            <div class="field-error" id="most_used_platform-error"></div>
+                        </div>
+
+                        <div class="field">
+                            <label for="purpose_of_use">Purpose of use</label>
+                            <select id="purpose_of_use" required>
+                            <option value="">Select purpose</option>
+                            <option value="Networking">Networking</option>
+                            <option value="Education">Education</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="News">News</option>
+                        </select>
+                            <div class="field-error" id="purpose_of_use-error"></div>
+                        </div>
+
+                        <div class="field">
+                            <label for="avg_daily_usage_hours">Average daily usage</label>
+                            <input type="number" id="avg_daily_usage_hours" min="0" max="24" step="0.1" placeholder="e.g. 4.5 hours" required>
+                            <div class="field-error" id="avg_daily_usage_hours-error"></div>
+                        </div>
+
+                        <div class="field">
+                            <label for="daily_unlocks">Daily phone unlocks</label>
+                            <input type="number" id="daily_unlocks" min="0" step="1" placeholder="e.g. 65" required>
+                            <div class="field-error" id="daily_unlocks-error"></div>
+                        </div>
+
+                    </div>
+
+
+                    <!-- LIFESTYLE -->
+                    <div class="section-title">Lifestyle & wellbeing</div>
+
+                    <div class="form-grid">
+
+                        <div class="field">
+                            <label for="study_hours">Study hours per day</label>
+                            <input type="number" id="study_hours" min="0" max="24" step="0.1" placeholder="e.g. 5 hours" required>
+                            <div class="field-error" id="study_hours-error"></div>
+                        </div>
+
+                        <div class="field">
+                            <label for="physical_activity_hours">Physical activity hours</label>
+                            <input type="number" id="physical_activity_hours" min="0" max="24" step="0.1" placeholder="e.g. 1.5 hours" required>
+                            <div class="field-error" id="physical_activity_hours-error"></div>
+                        </div>
+
+                        <div class="field">
+                            <label for="sleep_hours_per_night">Sleep hours per night</label>
+                            <input type="number" id="sleep_hours_per_night" min="0" max="24" step="0.1" placeholder="e.g. 7.5 hours" required>
+                            <div class="field-error" id="sleep_hours_per_night-error"></div>
+                        </div>
+
+                    </div>
+
+
+                    <!-- STRESS LEVEL -->
+                    <div class="section-title">Perceived stress</div>
+
+                    <p class="stress-description">
+                        Choose the option that best represents your perceived stress level.
+                    </p>
+
+                    <div class="stress-options" id="stress_level_group">
+
+                        <button type="button" class="stress-btn" data-value="Low" aria-pressed="false">
+                        Low
+                    </button>
+
+                        <button type="button" class="stress-btn" data-value="Medium" aria-pressed="false">
+                        Medium
+                    </button>
+
+                        <button type="button" class="stress-btn" data-value="High" aria-pressed="false">
+                        High
+                    </button>
+
+                        <button type="button" class="stress-btn" data-value="Very High" aria-pressed="false">
+                        Very High
+                    </button>
+
+                    </div>
+
+                    <input type="hidden" id="stress_level" value="">
+
+                    <div class="stress-error" id="stress-error">
+                        Please select a stress level.
+                    </div>
+
+
+                    <!-- ACTIONS -->
+                    <div class="form-actions">
+
+                        <button type="submit" class="primary-btn" id="submit-btn">
+                        Generate Prediction →
+                    </button>
+
+                        <button type="reset" class="secondary-btn" id="reset-btn">
+                        Reset Form
+                    </button>
+
+                    </div>
+
+                </form>
+
+
+                <div class="status-message" id="status-message" role="status" aria-live="polite"></div>
+
+            </section>
+
+
+            <!-- RESULT PANEL -->
+            <aside class="panel result-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Prediction Overview</h2>
+                        <p>Your model output will appear here.</p>
+                    </div>
+
+                    <span class="step-tag">02 / RESULT</span>
+                </div>
+
+
+                <div class="result-card">
+
+                    <div class="result-icon">✦</div>
+
+                    <div id="result-placeholder" class="result-placeholder">
+                        <h3>Ready when you are</h3>
+                        <p>
+                            Complete the assessment and generate your machine learning prediction.
+                        </p>
+                    </div>
+
+                    <div id="result-content" hidden>
+
+                        <h3>Predicted score</h3>
+
+                        <div class="score-value" id="score-number">--</div>
+
+                        <div class="score-caption">
+                            Model-generated numerical output
+                        </div>
+
+                        <div class="result-success">
+                            Prediction generated
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="result-meta">
+
+                    <div class="meta-card">
+                        <span>MODEL</span>
+                        <strong>ML Regressor</strong>
+                    </div>
+
+                    <div class="meta-card">
+                        <span>API</span>
+                        <strong id="result-api-status">Checking</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <h4>How it works</h4>
+
+                    <p>
+                        Your inputs are sent to a FastAPI backend. The backend processes them using the saved machine learning pipeline and returns a predicted numerical score.
+                    </p>
+
+                </div>
+
+
+                <p class="disclaimer">
+                    <strong>Important:</strong> This is an educational machine learning project. The prediction is not a medical diagnosis, clinical assessment, or substitute for professional mental health support.
+                </p>
+
+            </aside>
+
+        </main>
+
+
+        <footer class="footer">
+            MindMetric · Student Wellness Analytics · Machine Learning Project
+        </footer>
+
+    </div>
+
+
+    <script>
+        "use strict";
+
+        /* =========================================
+           CONFIGURATION
+        ========================================= */
+
+        const API_URL = "http://127.0.0.1:8000/predict";
+
+        const form = document.getElementById("predict-form");
+        const stressGroup = document.getElementById("stress_level_group");
+        const stressInput = document.getElementById("stress_level");
+
+        const submitBtn = document.getElementById("submit-btn");
+        const statusMessage = document.getElementById("status-message");
+
+        const progressBar = document.getElementById("progress-bar");
+        const progressText = document.getElementById("progress-text");
+
+        const resultPlaceholder = document.getElementById("result-placeholder");
+        const resultContent = document.getElementById("result-content");
+        const scoreNumber = document.getElementById("score-number");
+
+        const apiDot = document.getElementById("api-dot");
+        const apiStatus = document.getElementById("api-status");
+        const resultApiStatus = document.getElementById("result-api-status");
+
+
+        /* =========================================
+           FIELD DEFINITIONS
+        ========================================= */
+
+        const fieldIds = [
+            "age",
+            "gender",
+            "country",
+            "academic_level",
+            "most_used_platform",
+            "purpose_of_use",
+            "avg_daily_usage_hours",
+            "daily_unlocks",
+            "study_hours",
+            "physical_activity_hours",
+            "sleep_hours_per_night"
+        ];
+
+        const numericFields = [
+            "age",
+            "avg_daily_usage_hours",
+            "daily_unlocks",
+            "study_hours",
+            "physical_activity_hours",
+            "sleep_hours_per_night"
+        ];
+
+
+        /* =========================================
+           API STATUS CHECK
+        ========================================= */
+
+        async function checkApiStatus() {
+
+            try {
+
+                const response = await fetch("http://127.0.0.1:8000/", {
+                    method: "GET"
+                });
+
+                if (!response.ok) {
+                    throw new Error("API unavailable");
+                }
+
+                apiDot.style.background = "#31965d";
+                apiStatus.textContent = "API Connected";
+                resultApiStatus.textContent = "Connected";
+
+            } catch (error) {
+
+                apiDot.style.background = "#d99b36";
+                apiStatus.textContent = "API Offline";
+                resultApiStatus.textContent = "Offline";
+
+            }
+        }
+
+        checkApiStatus();
+
+
+        /* =========================================
+           STRESS LEVEL SELECTION
+        ========================================= */
+
+        stressGroup.addEventListener("click", function(event) {
+
+            const button = event.target.closest(".stress-btn");
+
+            if (!button || !stressGroup.contains(button)) {
+                return;
+            }
+
+            stressGroup.querySelectorAll(".stress-btn").forEach(function(btn) {
+
+                btn.classList.remove("active");
+                btn.setAttribute("aria-pressed", "false");
+
+            });
+
+            button.classList.add("active");
+            button.setAttribute("aria-pressed", "true");
+
+            stressInput.value = button.dataset.value;
+
+            document.getElementById("stress-error").classList.remove("visible");
+
+            updateProgress();
+
+            console.log("Selected stress level:", stressInput.value);
+
+        });
+
+
+        /* =========================================
+           FORM PROGRESS
+        ========================================= */
+
+        function updateProgress() {
+
+            let completed = 0;
+
+            fieldIds.forEach(function(id) {
+
+                const element = document.getElementById(id);
+
+                if (element && String(element.value).trim() !== "") {
+                    completed++;
+                }
+
+            });
+
+            if (stressInput.value !== "") {
+                completed++;
+            }
+
+            const total = fieldIds.length + 1;
+            const percentage = Math.round((completed / total) * 100);
+
+            progressBar.style.width = percentage + "%";
+            progressText.textContent = percentage + "%";
+
+        }
+
+        form.addEventListener("input", updateProgress);
+        form.addEventListener("change", updateProgress);
+
+
+        /* =========================================
+           VALIDATION
+        ========================================= */
+
+        function setFieldError(id, message) {
+
+            const input = document.getElementById(id);
+            const error = document.getElementById(id + "-error");
+
+            if (!input || !error) return;
+
+            input.classList.add("invalid");
+            error.textContent = message;
+            error.classList.add("visible");
+
+        }
+
+        function clearFieldError(id) {
+
+            const input = document.getElementById(id);
+            const error = document.getElementById(id + "-error");
+
+            if (!input || !error) return;
+
+            input.classList.remove("invalid");
+            error.textContent = "";
+            error.classList.remove("visible");
+
+        }
+
+        function validateForm() {
+
+            let valid = true;
+
+            fieldIds.forEach(clearFieldError);
+
+            fieldIds.forEach(function(id) {
+
+                const element = document.getElementById(id);
+                const value = String(element.value).trim();
+
+                if (!value) {
+
+                    setFieldError(id, "This field is required.");
+                    valid = false;
+                    return;
+
+                }
+
+                if (numericFields.includes(id)) {
+
+                    const number = Number(value);
+
+                    if (!Number.isFinite(number)) {
+
+                        setFieldError(id, "Enter a valid number.");
+                        valid = false;
+                        return;
+
+                    }
+
+                    if (number < 0) {
+
+                        setFieldError(id, "Value cannot be negative.");
+                        valid = false;
+                        return;
+
+                    }
+
+                    if (
+                        ["age", "avg_daily_usage_hours", "study_hours",
+                            "physical_activity_hours", "sleep_hours_per_night"
+                        ].includes(id) &&
+                        number > 24 && id !== "age"
+                    ) {
+
+                        setFieldError(id, "Value cannot exceed 24 hours.");
+                        valid = false;
+                        return;
+
+                    }
+
+                    if (id === "age" && (number < 10 || number > 100)) {
+
+                        setFieldError(id, "Age must be between 10 and 100.");
+                        valid = false;
+                        return;
+
+                    }
+
+                    if (id === "daily_unlocks" && !Number.isInteger(number)) {
+
+                        setFieldError(id, "Enter a whole number.");
+                        valid = false;
+                        return;
+
+                    }
+
+                }
+
+            });
+
+
+            if (!stressInput.value) {
+
+                document.getElementById("stress-error").classList.add("visible");
+                valid = false;
+
+            } else {
+
+                document.getElementById("stress-error").classList.remove("visible");
+
+            }
+
+            return valid;
+
+        }
+
+
+        /* Clear field errors when the user corrects them */
+
+        fieldIds.forEach(function(id) {
+
+            const element = document.getElementById(id);
+
+            element.addEventListener("input", function() {
+                clearFieldError(id);
+            });
+
+            element.addEventListener("change", function() {
+                clearFieldError(id);
+            });
+
+        });
+
+
+        /* =========================================
+           STATUS MESSAGES
+        ========================================= */
+
+        function showStatus(message, type) {
+
+            statusMessage.className = "status-message visible " + type;
+            statusMessage.textContent = message;
+
+        }
+
+        function showLoading() {
+
+            statusMessage.className = "status-message visible loading";
+
+            statusMessage.innerHTML =
+                '<span class="spinner"></span> Processing your information and generating prediction...';
+
+        }
+
+
+        /* =========================================
+           COLLECT FORM DATA
+        ========================================= */
+
+        function collectPayload() {
+
+            return {
+
+                Age: Number(document.getElementById("age").value),
+
+                Gender: document.getElementById("gender").value,
+
+                Country: document.getElementById("country").value.trim(),
+
+                Academic_Level: document.getElementById("academic_level").value,
+
+                Most_Used_Platform: document.getElementById("most_used_platform").value,
+
+                Purpose_Of_Use: document.getElementById("purpose_of_use").value,
+
+                Avg_Daily_Usage_Hours: Number(document.getElementById("avg_daily_usage_hours").value),
+
+                Daily_Unlocks: Number(document.getElementById("daily_unlocks").value),
+
+                Study_Hours: Number(document.getElementById("study_hours").value),
+
+                Physical_Activity_Hours: Number(document.getElementById("physical_activity_hours").value),
+
+                Sleep_Hours_Per_Night: Number(document.getElementById("sleep_hours_per_night").value),
+
+                Stress_Level: stressInput.value
+
+            };
+
+        }
+
+
+        /* =========================================
+           HANDLE API RESPONSE
+        ========================================= */
+
+        async function readResponse(response) {
+
+            const text = await response.text();
+
+            let data;
+
+            try {
+                data = text ? JSON.parse(text) : {};
+            } catch {
+                throw new Error("The server returned an invalid response.");
+            }
+
+            if (!response.ok) {
+
+                if (Array.isArray(data.detail)) {
+
+                    const errors = data.detail.map(function(item) {
+                        return (item.loc || []).join(".") + ": " + item.msg;
+                    });
+
+                    throw new Error(errors.join(" | "));
+
+                }
+
+                throw new Error(
+                    data.detail || "Server error. HTTP status: " + response.status
+                );
+
+            }
+
+            return data;
+
+        }
+
+
+        /* =========================================
+           PREDICTION SUBMISSION
+        ========================================= */
+
+        form.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            if (!validateForm()) {
+
+                showStatus(
+                    "Please correct the highlighted fields and select a stress level.",
+                    "error"
+                );
+
+                const firstInvalid = form.querySelector(".invalid");
+
+                if (firstInvalid) {
+                    firstInvalid.focus();
+                }
+
+                return;
+
+            }
+
+
+            const payload = collectPayload();
+
+            console.log("Request payload:", payload);
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Generating prediction...";
+
+            resultContent.hidden = true;
+            resultPlaceholder.hidden = false;
+
+            showLoading();
+
+
+            try {
+
+                const response = await fetch(API_URL, {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify(payload)
+
+                });
+
+
+                const data = await readResponse(response);
+
+                console.log("Prediction response:", data);
+
+
+                const prediction = data.predicted_mental_health_score;
+
+                if (
+                    typeof prediction !== "number" ||
+                    !Number.isFinite(prediction)
+                ) {
+
+                    throw new Error(
+                        "The API did not return a valid predicted score."
+                    );
+
+                }
+
+
+                /* Display the actual model output */
+
+                scoreNumber.textContent = prediction.toFixed(2);
+
+                resultPlaceholder.hidden = true;
+                resultContent.hidden = false;
+
+                showStatus(
+                    "Your prediction was generated successfully.",
+                    "success"
+                );
+
+
+                /* Bring result into view on smaller screens */
+
+                if (window.innerWidth < 900) {
+
+                    document.querySelector(".result-panel").scrollIntoView({
+                        behavior: "smooth",
+                        block: "start"
+                    });
+
+                }
+
+            } catch (error) {
+
+                console.error("Prediction error:", error);
+
+                resultContent.hidden = true;
+                resultPlaceholder.hidden = false;
+
+                let message = error.message;
+
+                if (error instanceof TypeError) {
+
+                    message =
+                        "Could not connect to the API. Check that FastAPI is running at http://127.0.0.1:8000 and try again.";
+
+                }
+
+                showStatus("Prediction failed: " + message, "error");
+
+            } finally {
+
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Generate Prediction →";
+
+            }
+
+        });
+
+
+        /* =========================================
+           RESET FORM
+        ========================================= */
+
+        form.addEventListener("reset", function() {
+
+            setTimeout(function() {
+
+                stressInput.value = "";
+
+                stressGroup.querySelectorAll(".stress-btn").forEach(function(btn) {
+
+                    btn.classList.remove("active");
+                    btn.setAttribute("aria-pressed", "false");
+
+                });
+
+                fieldIds.forEach(clearFieldError);
+
+                document.getElementById("stress-error").classList.remove("visible");
+
+                resultContent.hidden = true;
+                resultPlaceholder.hidden = false;
+
+                statusMessage.className = "status-message";
+                statusMessage.textContent = "";
+
+                updateProgress();
+
+            }, 0);
+
+        });
+
+
+        /* INITIALIZE */
+
+        updateProgress();
+    </script>
+
+</body>
+
+</html>
