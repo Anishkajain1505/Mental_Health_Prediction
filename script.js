@@ -5,7 +5,7 @@
     // 1. API CONFIGURATION
     // ==========================================
 
-    const API_BASE = "http://127.0.0.1:8000";
+    const API_BASE = "https://mental-health-prediction-1-zwhu.onrender.com";
     const PREDICT_URL = `${API_BASE}/predict`;
 
     // ==========================================
